@@ -53,6 +53,7 @@
   <link rel="stylesheet" href="./progression/ui/progression.css">
   <link rel="stylesheet" href="./progression/three/scene3d.css">
   <link rel="stylesheet" href="./sidebar.css?v=2">
+  <link rel="stylesheet" href="./wiss-event.css">
 </head>
 <body>
 
@@ -117,6 +118,30 @@
  
 <!-- Logo top left -->
 <img src="./cube_game_logo.png" alt="CUBE GAME" class="page-logo">
+
+<!-- New Year guest: Wiss (locked until January 1, 2027) -->
+<button type="button" id="wissEventButton" class="is-locked" disabled>
+  <span class="wiss-event-icon" aria-hidden="true">🎂</span>
+  <span class="wiss-event-status">LOCKED · JAN 1</span>
+</button>
+<div id="wissEventOverlay" hidden>
+  <section class="wiss-party-card" role="dialog" aria-modal="true" aria-labelledby="wissPartyTitle">
+    <button type="button" class="wiss-close" aria-label="Close">×</button>
+    <div class="wiss-party-kicker">CUBE GAME · NEW YEAR 2027</div>
+    <h2 id="wissPartyTitle">Meet Wiss!</h2>
+    <p class="wiss-party-subtitle">Your little party guest is here 🥳</p>
+    <div class="wiss-character" aria-label="Cute golden cube character Wiss">
+      <span class="wiss-blush left"></span><span class="wiss-blush right"></span>
+      <span class="wiss-face">•ᴗ•</span>
+    </div>
+    <div class="wiss-party-cake" aria-label="A little party cake">
+      <div class="wiss-cake-base"></div><div class="wiss-cake-top"></div>
+      <div class="wiss-candle"></div><div class="wiss-flame"></div>
+    </div>
+    <p class="wiss-message">Wiss found the New Year cake. Give him a bite!</p>
+    <button type="button" class="wiss-feed">🍰 LET WISS EAT THE CAKE</button>
+  </section>
+</div>
 
 <!-- Trophy mini-badge (gameplay HUD) -->
 <div class="trophy-hud" id="trophyHud">
@@ -588,6 +613,7 @@
 <script src="progression/progression-init.js"></script>
 <script src="./admin-commands.js"></script>
 <script src="./sidebar.js"></script>
+<script src="./wiss-event.js"></script>
 <!-- 100% privacy-first analytics -->
 <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 
