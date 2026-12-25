@@ -26,10 +26,11 @@
 .wiss-party-kicker { color:#b9d6ff; font:800 11px Arial,sans-serif; letter-spacing:2px; }
 .wiss-party-card h2 { margin:8px 0 0; font:900 32px Arial,sans-serif; }
 .wiss-party-subtitle { margin:7px 0 16px; color:#d5ddff; font:14px Arial,sans-serif; }
-.wiss-character { position:relative; width:132px; height:132px; margin:15px auto 13px; display:grid; place-items:center; border-radius:38px; transform:rotate(-5deg); background:linear-gradient(145deg,#fff1a8,#ffbd62); box-shadow:inset -9px -10px 0 rgba(206,111,52,.16),0 13px 25px rgba(0,0,0,.28); animation:wiss-bob 2s ease-in-out infinite; }
-.wiss-face { transform:rotate(5deg); color:#553a3a; font:900 31px Arial,sans-serif; letter-spacing:3px; }
-.wiss-blush { position:absolute; top:77px; width:17px; height:9px; border-radius:50%; background:#ff8c91; opacity:.8; }
-.wiss-blush.left { left:19px; } .wiss-blush.right { right:19px; }
+.wiss-character { position:relative; width:138px; height:138px; margin:15px auto 13px; display:grid; place-items:center; border-radius:50%; transform:scaleX(1.04); background:radial-gradient(ellipse at 34% 25%,#fff9d6 0%,#ffe39a 42%,#ffbd62 100%); box-shadow:inset -8px -12px 0 rgba(206,111,52,.13),inset 5px 5px 12px rgba(255,255,255,.55),0 13px 25px rgba(0,0,0,.28); animation:wiss-bob 2s ease-in-out infinite; }
+.wiss-character::after { content:""; position:absolute; width:76px; height:34px; left:31px; bottom:17px; border-radius:50%; background:rgba(255,171,83,.16); filter:blur(5px); pointer-events:none; }
+.wiss-face { position:relative; z-index:1; transform:translateY(-5px); color:#553a3a; font:900 31px Arial,sans-serif; letter-spacing:3px; }
+.wiss-blush { position:absolute; z-index:1; top:79px; width:19px; height:11px; border-radius:50%; background:#ff8c91; opacity:.8; }
+.wiss-blush.left { left:20px; } .wiss-blush.right { right:20px; }
 .wiss-party-cake { position:relative; width:110px; height:64px; margin:12px auto 15px; transition:transform .5s,opacity .5s; }
 .wiss-cake-base { position:absolute; bottom:0; left:8px; width:94px; height:43px; border-radius:9px 9px 13px 13px; background:linear-gradient(#ff9db7 0 24%,#fff0cf 25% 100%); box-shadow:inset 0 -7px rgba(217,107,139,.18); }
 .wiss-cake-top { position:absolute; bottom:35px; left:8px; width:94px; height:17px; border-radius:50%; background:#fff0cf; border-bottom:5px solid #ff9db7; }
@@ -39,5 +40,5 @@
 .wiss-message { min-height:20px; margin:5px 0 17px; color:#e7ebff; font:14px Arial,sans-serif; }
 .wiss-feed { border:0; border-radius:12px; padding:12px 23px; color:#202344; background:linear-gradient(135deg,#ffe38b,#ffb6cb); font:900 13px Arial,sans-serif; cursor:pointer; box-shadow:0 5px 18px rgba(0,0,0,.25); }
 .wiss-feed:disabled { opacity:.65; cursor:default; }
-@keyframes wiss-bob { 0%,100% { transform:translateY(0) rotate(-5deg); } 50% { transform:translateY(-8px) rotate(3deg); } }
+@keyframes wiss-bob { 0%,100% { transform:translateY(0) scaleX(1.04); } 50% { transform:translateY(-8px) scaleX(1.04) scaleY(1.015); } }
 @media(max-width:600px) { #wissEventButton { left:10px; bottom:10px; padding:8px 11px; } }
