@@ -2,25 +2,27 @@
 (() => {
   'use strict';
   const unlockAt = new Date(2027, 0, 1, 0, 0, 0, 0); // local time
+  const preview = new URLSearchParams(location.search).get('cgChristmasPreview') === '1';
+  const isUnlocked = () => preview || Date.now() >= unlockAt.getTime();
   const button = document.getElementById('wissEventButton');
   const overlay = document.getElementById('wissEventOverlay');
   if (!button || !overlay) return;
 
   const status = button.querySelector('.wiss-event-status');
   const closeButton = overlay.querySelector('.wiss-close');
-  const cake = overlay.querySelector('.wiss-cake');
+  const cake = overlay.querySelector('.wiss-party-cake');
   const eatButton = overlay.querySelector('.wiss-feed');
   const message = overlay.querySelector('.wiss-message');
 
   function updateLock() {
-    const unlocked = Date.now() >= unlockAt.getTime();
+    const unlocked = isUnlocked();
     button.disabled = !unlocked;
     button.classList.toggle('is-locked', !unlocked);
     button.setAttribute('aria-label', unlocked ? 'Meet Wiss — New Year party' : 'Wiss unlocks January 1, 2027');
     status.textContent = unlocked ? 'MEET WISS' : 'LOCKED · JAN 1';
   }
   function openParty() {
-    if (Date.now() < unlockAt.getTime()) return;
+    if (!isUnlocked()) return;
     overlay.hidden = false;
     document.body.classList.add('wiss-event-open');
   }
@@ -41,6 +43,8 @@
   });
   updateLock();
   // Re-check at the unlock moment even if the game stays open overnight.
-  const delay = Math.max(1000, unlockAt.getTime() - Date.now() + 50);
-  window.setTimeout(updateLock, Math.min(delay, 2147483647));
+  if (!preview) {
+    const delay = Math.max(1000, unlockAt.getTime() - Date.now() + 50);
+    window.setTimeout(updateLock, Math.min(delay, 2147483647));
+  }
 })();

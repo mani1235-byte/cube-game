@@ -14,7 +14,10 @@ const GREEN  = { r: 0xa6, g: 0xe0, b: 0x2c };
 const PINK   = { r: 0xfa, g: 0x24, b: 0x73 };
 const ORANGE = { r: 0xfe, g: 0x95, b: 0x22 };
 const RED    = { r: 0xff, g: 0x22, b: 0x22 };
-const allColors = [BLUE, GREEN, PINK, ORANGE, RED];
+const CHRISTMAS_RED = { r: 0xff, g: 0x3b, b: 0x4f };
+const CHRISTMAS_GREEN = { r: 0x22, g: 0xc5, b: 0x75 };
+const CHRISTMAS_GOLD = { r: 0xff, g: 0xd1, b: 0x55 };
+const allColors = [BLUE, GREEN, PINK, ORANGE, RED, CHRISTMAS_RED, CHRISTMAS_GREEN, CHRISTMAS_GOLD];
 
 // Hearts (normal mode only)
 const MAX_HEARTS = 3;
@@ -974,6 +977,10 @@ const getTarget = (() => {
     let health = 1 + settings.healthBonus;
     let maxHealth = 3 + settings.healthBonus;
     let isBomb = false;
+    let isChristmasPresent = false;
+    let isSantaAtomicHazard = false;
+    const christmasMoment = !!window.CGChristmasEvent?.isSantaMoment?.();
+    const menuChristmasPresent = !!window.CGChristmasEvent?.isMenuPresentMode?.();
     const spinner =
       state.game.cubeCount >= spinnerThreshold &&
       isInGame() &&
@@ -981,24 +988,38 @@ const getTarget = (() => {
 
     // Target Parameter Overrides
     // --------------------------------
+    // During Santa's New Year moment, festive gift-cubes join the normal targets.
+    if ((christmasMoment && Math.random() < 0.24) ||
+        (menuChristmasPresent && Math.random() < 0.30)) {
+      isChristmasPresent = true;
+      color = pickOne([CHRISTMAS_RED, CHRISTMAS_GREEN, CHRISTMAS_GOLD]);
+      health = 1;
+      maxHealth = 1;
+    }
+
     // Chaos has substantially more bombs; Normal keeps its original chance.
-    if ((state.game.mode === GAME_MODE_RANKED && Math.random() < Math.min(0.95, BOMB_CHANCE * settings.bombMult)) ||
-        (isChaosGame() && Math.random() < Math.min(0.95, CHAOS_BOMB_CHANCE * settings.bombMult))) {
-      isBomb  = true;
-      color   = RED;
-      health  = 1;
-    } else if (
-      state.game.cubeCount >= slowmoThreshold &&
-      slowmoSpawner.shouldSpawn()
-    ) {
-      color = BLUE;
-      wireframe = true;
-    } else if (
-      state.game.cubeCount >= strongThreshold &&
-      strongSpawner.shouldSpawn()
-    ) {
-      color = PINK;
-      health = 3;
+    if (!isChristmasPresent) {
+      const santaAtomicHazard = christmasMoment && Math.random() < 0.22;
+      if (santaAtomicHazard ||
+          (state.game.mode === GAME_MODE_RANKED && Math.random() < Math.min(0.95, BOMB_CHANCE * settings.bombMult)) ||
+          (isChaosGame() && Math.random() < Math.min(0.95, CHAOS_BOMB_CHANCE * settings.bombMult))) {
+        isBomb  = true;
+        isSantaAtomicHazard = santaAtomicHazard;
+        color   = RED;
+        health  = 1;
+      } else if (
+        state.game.cubeCount >= slowmoThreshold &&
+        slowmoSpawner.shouldSpawn()
+      ) {
+        color = BLUE;
+        wireframe = true;
+      } else if (
+        state.game.cubeCount >= strongThreshold &&
+        strongSpawner.shouldSpawn()
+      ) {
+        color = PINK;
+        health = 3;
+      }
     }
 
     // Target Creation
@@ -1006,6 +1027,11 @@ const getTarget = (() => {
     const target = getTargetOfStyle(color, wireframe);
     target.hit      = false;
     target.isBomb   = isBomb;
+    target.isChristmasPresent = isChristmasPresent;
+    target.isSantaAtomicHazard = isSantaAtomicHazard;
+    if (isChristmasPresent && menuChristmasPresent) {
+      target.scaleX = target.scaleY = target.scaleZ = 1.35;
+    }
     target.maxHealth = maxHealth;
     target.health   = health;
     updateTargetHealth(target, 0);
@@ -2237,10 +2263,10 @@ function tick(width, height, simTime, simSpeed, lag) {
       for (let si = 0; si < spawnCount; si++) {
         const target = getTarget();
         target.x = Math.random() * spawnRadius * 2 - spawnRadius;
-        target.y = centerY + targetHitRadius * 2;
+        target.y = target.isSantaAtomicHazard ? -targetHitRadius * 2 : centerY + targetHitRadius * 2;
         target.z = Math.random() * targetRadius * 2 - targetRadius;
         target.xD = Math.random() * ((target.x * -2) / 120);
-        target.yD = isChaosGame() ? -(16 + Math.random() * 14) : -20;
+        target.yD = target.isSantaAtomicHazard ? (7 + Math.random() * 3) : (isChaosGame() ? -(16 + Math.random() * 14) : -20);
         if (isChaosGame()) {
           // Different launch directions make the 3D field unpredictable.
           target.xD += random(-5, 5);
@@ -2349,6 +2375,9 @@ function tick(width, height, simTime, simSpeed, lag) {
                 returnTarget(target);
                 if (state.game.mode === GAME_MODE_RANKED || state.game.mode === GAME_MODE_ANTI_LOSE || state.game.mode === GAME_MODE_CASUAL || isChaosGame()) loseHeart();
               } else {
+                if (target.isChristmasPresent && window.CGChristmasEvent?.onPresentSliced) {
+                  window.CGChristmasEvent.onPresentSliced();
+                }
                 incrementCubeCount(1);
                 triggerCombo();
                 createBurst(target, forceMultiplier);

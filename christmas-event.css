@@ -1,0 +1,230 @@
+/* Cube Game — New Year / Christmas event visuals (Jan 1, 2027) */
+body.cg-christmas-event {
+  background-color: #071b19 !important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(35, 126, 83, .55), transparent 58%),
+    radial-gradient(ellipse at 0% 100%, rgba(150, 25, 45, .28), transparent 48%),
+    linear-gradient(155deg, #071b19, #102b28 55%, #160e19) !important;
+}
+body.cg-christmas-event .play-btn {
+  border: 1px solid rgba(255, 226, 160, .8);
+  color: #fff8e8;
+  background: linear-gradient(135deg, #b9273e, #16764b 58%, #b58a32);
+  box-shadow: 0 0 26px rgba(255, 205, 105, .24), inset 0 1px rgba(255,255,255,.2);
+  text-shadow: 0 1px 5px rgba(0,0,0,.4);
+}
+body.cg-christmas-event .main-menu-links .shop-link-btn {
+  border-color: rgba(232, 205, 143, .35);
+}
+.cg-christmas-boost {
+  width: min(300px, 82vw);
+  margin: 0 auto 12px;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid rgba(255, 222, 155, .55);
+  border-radius: 14px;
+  color: #fff7df;
+  background: linear-gradient(110deg, rgba(132, 25, 43, .88), rgba(13, 91, 57, .9));
+  box-shadow: 0 8px 26px rgba(0,0,0,.25), 0 0 22px rgba(255,207,112,.14);
+  font-family: monospace;
+  letter-spacing: .06em;
+}
+.cg-christmas-boost[hidden] { display: none !important; }
+.cg-christmas-boost strong { color: #ffe39a; font-size: 1.55rem; text-shadow: 0 0 14px rgba(255,220,130,.4); }
+.cg-boost-kicker { font-size: .68rem; font-weight: 900; }
+#cgChristmasBoostWindow { font-size: .62rem; opacity: .8; }
+.cg-snow-layer, .cg-present-rain {
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 3;
+}
+.cg-snowflake {
+  position: absolute; top: -24px; color: #fff; opacity: .78;
+  text-shadow: 0 0 8px rgba(210,245,255,.8);
+  animation: cgSnowFall linear forwards;
+}
+@keyframes cgSnowFall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(360deg); opacity: .12; } }
+.cg-present-drop {
+  position: absolute; top: -55px; font-size: clamp(22px, 3vw, 36px);
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,.35));
+  animation: cgPresentFall linear forwards;
+}
+@keyframes cgPresentFall { to { transform: translate3d(var(--drift), 115vh, 0) rotate(540deg); opacity: .15; } }
+.cg-santa-alert {
+  position: fixed; z-index: 10060; left: 50%; top: 16%; transform: translate(-50%, -12px);
+  width: min(520px, 88vw); padding: 16px 20px; text-align: center;
+  color: #fff8e8; border: 1px solid rgba(255,225,164,.75); border-radius: 16px;
+  background: linear-gradient(110deg, rgba(151,26,47,.96), rgba(13,91,57,.96));
+  box-shadow: 0 16px 50px rgba(0,0,0,.45), 0 0 28px rgba(255,214,129,.2);
+  font: 900 clamp(14px, 2.4vw, 20px) monospace; letter-spacing: .08em;
+  opacity: 0; animation: cgSantaAlert 3.4s ease forwards; pointer-events: none;
+}
+@keyframes cgSantaAlert { 10%, 82% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -12px); } }
+body.cg-santa-moment #c { filter: drop-shadow(0 0 10px rgba(255,205,95,.18)); }
+@media (prefers-reduced-motion: reduce) {
+  .cg-snowflake, .cg-present-drop, .cg-santa-alert { animation-duration: .01ms !important; }
+}
+
+
+/* Full-site Christmas palette: menus, HUD, navigation, panels, shop and overlays. */
+body.cg-christmas-event {
+  color: #fff7e8 !important;
+  --cg-xmas-red: #b9273e;
+  --cg-xmas-green: #16764b;
+  --cg-xmas-gold: #f3d58b;
+  --cg-xmas-cream: #fff7e8;
+}
+body.cg-christmas-event .menu,
+body.cg-christmas-event .mode-select-modal,
+body.cg-christmas-event .pa-panel,
+body.cg-christmas-event .shop-modal,
+body.cg-christmas-event .pass-premium-cta,
+body.cg-christmas-event .wiss-party-card,
+body.cg-christmas-event .cg-sidebar,
+body.cg-christmas-event #leaderboardOverlay,
+body.cg-christmas-event #passOverlay {
+  color: var(--cg-xmas-cream) !important;
+  background: linear-gradient(145deg, rgba(15,55,43,.98), rgba(75,20,35,.97)) !important;
+  border-color: rgba(243,213,139,.55) !important;
+  box-shadow: 0 12px 38px rgba(0,0,0,.38), 0 0 22px rgba(243,213,139,.12) !important;
+}
+body.cg-christmas-event .menu h1,
+body.cg-christmas-event .menu h2,
+body.cg-christmas-event .menu h3,
+body.cg-christmas-event .shop-title,
+body.cg-christmas-event .mode-select-title,
+body.cg-christmas-event .pa-name,
+body.cg-christmas-event .pxh-title,
+body.cg-christmas-event .wiss-party-card h2 {
+  color: #ffe4a3 !important;
+  text-shadow: 0 0 14px rgba(255,218,139,.2);
+}
+body.cg-christmas-event button:not(.wiss-close),
+body.cg-christmas-event .shop-tab,
+body.cg-christmas-event .mode-choice,
+body.cg-christmas-event .pay-method-btn,
+body.cg-christmas-event .pa-btn,
+body.cg-christmas-event .menu-btn--pause,
+body.cg-christmas-event .menu-btn--score,
+body.cg-christmas-event .resume-btn,
+body.cg-christmas-event .play-again-btn,
+body.cg-christmas-event .shop-btn {
+  border-color: rgba(243,213,139,.48) !important;
+}
+body.cg-christmas-event .shop-tab.active,
+body.cg-christmas-event .pay-method-btn.active,
+body.cg-christmas-event .mode-choice:hover,
+body.cg-christmas-event .shop-btn:hover {
+  background: linear-gradient(120deg, #a9233b, #176b48) !important;
+  color: #fff9eb !important;
+}
+body.cg-christmas-event input,
+body.cg-christmas-event select,
+body.cg-christmas-event textarea {
+  color: #fff7e8 !important;
+  background: rgba(5,35,29,.92) !important;
+  border-color: rgba(243,213,139,.5) !important;
+}
+body.cg-christmas-event input::placeholder,
+body.cg-christmas-event textarea::placeholder {
+  color: rgba(255,247,232,.62) !important;
+}
+body.cg-christmas-event .hud,
+body.cg-christmas-event .trophy-hud,
+body.cg-christmas-event .slowmo,
+body.cg-christmas-event .trophy-badge {
+  color: #fff7e8 !important;
+  filter: drop-shadow(0 2px 8px rgba(22,118,75,.35));
+}
+body.cg-christmas-event .hud__score,
+body.cg-christmas-event .hud__actions,
+body.cg-christmas-event .shop-header,
+body.cg-christmas-event .shop-footer,
+body.cg-christmas-event .pa-header,
+body.cg-christmas-event .pass-xp-header {
+  border-color: rgba(243,213,139,.35) !important;
+}
+body.cg-christmas-event .score-lbl,
+body.cg-christmas-event .high-score-lbl,
+body.cg-christmas-event .final-score-lbl,
+body.cg-christmas-event .lb-subtitle,
+body.cg-christmas-event .pa-stat-lbl,
+body.cg-christmas-event .shop-subtitle,
+body.cg-christmas-event .ppc-text {
+  color: #e8d9bd !important;
+}
+body.cg-christmas-event .shop-overlay,
+body.cg-christmas-event .mode-select-overlay {
+  background: rgba(2,20,16,.82) !important;
+}
+body.cg-christmas-event a:not(.shop-link-btn) {
+  color: #f5d995;
+}
+body.cg-christmas-event .cg-nav-links a,
+body.cg-christmas-event .main-menu-links a {
+  color: #ffe8b5 !important;
+  border-color: rgba(243,213,139,.35) !important;
+}
+body.cg-christmas-event .wiss-feed {
+  background: linear-gradient(110deg, #b9273e, #16764b) !important;
+  color: #fff8e8 !important;
+}
+
+
+/* Menu/game seasonal effect layering and Santa fly-by. */
+/* Seasonal effects: large falling gifts on the menu, smaller real gift-cubes in gameplay. */
+.cg-snow-layer, .cg-present-rain {
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 3;
+}
+.cg-snow-layer[hidden], .cg-present-rain[hidden] { display: none !important; }
+.cg-snow-layer { z-index: 10057; }
+.cg-present-rain { z-index: 3; }
+.cg-snowflake {
+  position: absolute; top: -24px; color: #fff; opacity: .78;
+  text-shadow: 0 0 8px rgba(210,245,255,.8);
+  animation: cgSnowFall linear forwards;
+}
+@keyframes cgSnowFall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(360deg); opacity: .12; } }
+.cg-present-drop {
+  position: absolute; top: -85px; line-height: 1;
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,.35));
+  animation: cgPresentFall linear forwards;
+}
+.cg-menu-present { font-size: clamp(42px, 5vw, 76px); }
+@keyframes cgPresentFall { to { transform: translate3d(var(--drift), 115vh, 0) rotate(540deg); opacity: .15; } }
+.cg-santa-alert {
+  position: fixed; z-index: 10060; left: 50%; top: 16%; transform: translate(-50%, -12px);
+  width: min(520px, 88vw); padding: 16px 20px; text-align: center;
+  color: #fff8e8; border: 1px solid rgba(255,225,164,.75); border-radius: 16px;
+  background: linear-gradient(110deg, rgba(151,26,47,.96), rgba(13,91,57,.96));
+  box-shadow: 0 16px 50px rgba(0,0,0,.45), 0 0 28px rgba(255,214,129,.2);
+  font: 900 clamp(14px, 2.4vw, 20px) monospace; letter-spacing: .08em;
+  opacity: 0; animation: cgSantaAlert 3.4s ease forwards; pointer-events: none;
+}
+@keyframes cgSantaAlert { 10%, 82% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -12px); } }
+body.cg-santa-moment #c { filter: drop-shadow(0 0 10px rgba(255,205,95,.18)); }
+.cg-santa-character {
+  position: fixed; z-index: 10059; top: 20%; left: -180px;
+  font-size: clamp(42px, 7vw, 78px); line-height: 1; white-space: nowrap;
+  pointer-events: none; filter: drop-shadow(0 8px 12px rgba(0,0,0,.4));
+  animation: cgSantaRide 6.3s cubic-bezier(.35,.05,.65,.95) forwards;
+}
+@keyframes cgSantaRide {
+  0% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  12% { transform: translate3d(18vw, -16px, 0) rotate(2deg); }
+  55% { transform: translate3d(75vw, 12px, 0) rotate(-2deg); }
+  100% { transform: translate3d(125vw, -8px, 0) rotate(3deg); }
+}
+/* Keep the decorative menu gifts behind all game/menu controls. */
+body:not(.is-playing) .cg-present-rain { z-index: 2; }
+body.is-playing .cg-present-rain { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .cg-snowflake, .cg-present-drop, .cg-santa-alert, .cg-santa-character { animation-duration: .01ms !important; }
+}
+
+/* Snow is visible in both the main menu and gameplay, without blocking input. */
+.cg-snow-layer { z-index: 10057; pointer-events: none; }
+.cg-present-rain { pointer-events: none; }
+body.is-playing .cg-present-rain { display: none !important; }
+body:not(.is-playing) .cg-present-rain { z-index: 2; pointer-events: none; }
