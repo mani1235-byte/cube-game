@@ -1827,3 +1827,17 @@ body.world-glacier {
     radial-gradient(ellipse at 0% 100%, #0c4055 0%, transparent 60%),
     radial-gradient(ellipse at 100% 100%, #17536c 0%, transparent 60%);
 }
+
+/* YouTube subscribe button on the Game Over screen */
+.yt-subscribe-btn {
+  display: inline-block;
+  margin: 10px 0;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: #e62117;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  pointer-events: auto;
+}
+.yt-subscribe-btn:hover { background: #ff3b30; }
